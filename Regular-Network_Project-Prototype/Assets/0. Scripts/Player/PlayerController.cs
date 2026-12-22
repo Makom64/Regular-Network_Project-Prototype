@@ -4,10 +4,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private InputActionReference _moveInput;
+    [SerializeField] private InputActionReference _mouseDeltaInput;
     [SerializeField] private float _moveSpeed;
-    
-    [SerializeField] private InputActionReference _switchAction;
-    // [SerializeField] private ItemSwitcher _itemSwitcher;
 
     private Rigidbody _rigidbody;
     private Vector3 _moveDirection;
@@ -20,7 +18,6 @@ public class PlayerController : MonoBehaviour
     private void OnEnable()
     {
         _moveInput.action.Enable();
-        _switchAction.action.Enable();
         BindInputActions();
     }
 
@@ -36,21 +33,18 @@ public class PlayerController : MonoBehaviour
     {
         UnbindInputActions();
         _moveInput.action.Disable();
-        _switchAction.action.Disable();
     }
 
     private void BindInputActions()
     {
         _moveInput.action.performed += OnMove;
         _moveInput.action.canceled += OnStopMove;
-        //_switchAction.action.performed += _itemSwitcher.SwitchItem;
     }
 
     private void UnbindInputActions()
     {
         _moveInput.action.performed -= OnMove;
         _moveInput.action.canceled -= OnStopMove;
-        //_switchAction.action.performed -= _itemSwitcher.SwitchItem;
     }
 
     private void OnMove(InputAction.CallbackContext ctx)
