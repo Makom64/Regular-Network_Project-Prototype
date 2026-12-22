@@ -16,6 +16,7 @@ public class PickUpItem : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (_mainCamera == null) return;
         _itemIcon.transform.forward = _mainCamera.transform.forward;
     }
 
