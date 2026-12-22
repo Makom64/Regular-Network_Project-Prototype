@@ -12,7 +12,13 @@ public class PlayerItemController : MonoBehaviour
     public InputActionReference _useSecondItemInput;
 
     private ItemData _tempItem;
-    private Action<List<ItemData>> _onItemChanged;
+    public Action<List<ItemData>> _onItemChanged;
+    public GameObject GameObject
+    {
+        get => gameObject;
+        set => GameObject = value;
+    }
+    
     private void OnEnable()
     {
         _swapInput.action.Enable();
@@ -21,6 +27,11 @@ public class PlayerItemController : MonoBehaviour
         BindInputActions();
         _onItemChanged += _switcher.RefreshItemSlots;
         _onItemChanged.Invoke(_items);
+    }
+
+    private void Update()
+    {
+        
     }
 
     private void OnDisable()
@@ -53,6 +64,16 @@ public class PlayerItemController : MonoBehaviour
 
     public void SwapItem()
     {
+        if (_items.Count == 0)
+        {
+            return;
+        }
+
+        if (_items.Count == 1)
+        {
+            return;
+        }
+        
         _tempItem = _items[0];
         _items[0] = _items[1];
         _items[1] = _tempItem;

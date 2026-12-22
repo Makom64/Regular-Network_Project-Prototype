@@ -4,12 +4,26 @@ using UnityEngine.UI;
 
 public class ItemSwitcher : MonoBehaviour
 {
-    [SerializeField] private Image _itemSlot1;
-    [SerializeField] private Image _itemSlot2;
+    [SerializeField] private Image _firstSlot;
+    [SerializeField] private Image _secondSlot;
+    [SerializeField] private Sprite _emptyIcon;
 
     public void RefreshItemSlots(List<ItemData> items)
     {
-        _itemSlot1.sprite = items[0].Icon;
-        _itemSlot2.sprite = items[1].Icon;
+        if (items.Count == 0)
+        {
+            _firstSlot.sprite = _emptyIcon;
+            _secondSlot.sprite = _emptyIcon;
+            return;
+        }
+
+        if (items.Count == 1)
+        {
+            _firstSlot.sprite = items[0].Icon;
+            return;
+        }
+        
+        _firstSlot.sprite = items[0].Icon;
+        _secondSlot.sprite = items[1].Icon;
     }
 }
