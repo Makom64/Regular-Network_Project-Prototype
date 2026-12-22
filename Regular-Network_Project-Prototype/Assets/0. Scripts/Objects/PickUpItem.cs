@@ -5,7 +5,6 @@ public class PickUpItem : MonoBehaviour
 {
     [SerializeField] private ItemData _itemData;
     [SerializeField] private Image _itemIcon;
-    [SerializeField] private float _rotateSpeed;
 
     private Camera _mainCamera;
 
