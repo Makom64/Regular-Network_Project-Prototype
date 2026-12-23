@@ -5,42 +5,47 @@ using UnityEngine.InputSystem;
 
 public class PlayerItemController : MonoBehaviour
 {
-    public List<ItemData> _items = new();
-    public InputActionReference _swapInput;
-    public ItemSwitcher _switcher;
-    public InputActionReference _useFirstItemInput;
-    public InputActionReference _useSecondItemInput;
+    [SerializeField] private InputActionReference _swapInput;
+    [SerializeField] private InputActionReference _useFirstItemInput;
+    [SerializeField] private InputActionReference _useSecondItemInput;
+    [SerializeField] private QuickSlotUIController _quitckSlotUI;
 
     private ItemData _tempItem;
+    
+    private List<ItemData> Items = new();
     public Action<List<ItemData>> _onItemChanged;
-    public GameObject GameObject
-    {
-        get => gameObject;
-        set => GameObject = value;
-    }
+    
+    // 이벤트 함수 ---------------------------------------------------------------------
     
     private void OnEnable()
     {
-        _swapInput.action.Enable();
-        _useFirstItemInput.action.Enable();
-        _useSecondItemInput.action.Enable();
+        EnableInputActions();
         BindInputActions();
-        _onItemChanged += _switcher.RefreshItemSlots;
-        _onItemChanged.Invoke(_items);
-    }
-
-    private void Update()
-    {
-        
+        _onItemChanged += _quitckSlotUI.RefreshItemSlots;
+        _onItemChanged.Invoke(Items);
     }
 
     private void OnDisable()
     {
+        UnbindInputActions();
+        DisableInputActions();
+        _onItemChanged -= _quitckSlotUI.RefreshItemSlots;
+    }
+    
+    // InputSystem 활성화, 구독/해제 -----------------------------------------------
+
+    private void EnableInputActions()
+    {
+        _swapInput.action.Enable();
+        _useFirstItemInput.action.Enable();
+        _useSecondItemInput.action.Enable();
+    }
+
+    private void DisableInputActions()
+    {
         _swapInput.action.Disable();
         _useFirstItemInput.action.Disable();
         _useSecondItemInput.action.Disable();
-        UnbindInputActions();
-        _onItemChanged -= _switcher.RefreshItemSlots;
     }
 
     private void BindInputActions()
@@ -56,37 +61,60 @@ public class PlayerItemController : MonoBehaviour
         _useFirstItemInput.action.performed -= OnUseFirstItem;
         _useSecondItemInput.action.performed -= OnUseSecondItem;
     }
+    
+    // 메서드들 --------------------------------------------------------------------
 
     private void OnSwap(InputAction.CallbackContext ctx)
     {
         SwapItem();
     }
 
-    public void SwapItem()
+    private void SwapItem()
     {
-        if (_items.Count == 0)
+        // 아이템을 안 가지고 있으면
+        if (Items.Count == 0)
         {
+            Debug.Log($"ItemController : 아이템을 가지고 있지 않습니다.");
             return;
         }
 
-        if (_items.Count == 1)
+        // 아이템이 하나 뿐이면
+        if (Items.Count == 1)
         {
+            Debug.Log($"ItemController : 아이템이 하나 밖에 없습니다.");
             return;
         }
-        
-        _tempItem = _items[0];
-        _items[0] = _items[1];
-        _items[1] = _tempItem;
-        _onItemChanged.Invoke(_items);
+
+        // 아이템을 2개 가지고 있는 경우에
+        _tempItem = Items[0];
+        Items[0] = Items[1];
+        Items[1] = _tempItem;
+        _onItemChanged?.Invoke(Items);
+    }
+
+    public void AddItem(ItemData item)
+    {
+        Items.Add(item);
+        _onItemChanged?.Invoke(Items);
     }
 
     private void OnUseFirstItem(InputAction.CallbackContext ctx)
     {
-        Debug.Log($"ItemController : {_items[0].Description}");
+        if (Items.Count == 0)
+        {
+            Debug.Log($"ItemController : 사용할 1번 아이템이 없습니다!");
+            return;
+        }
+        Debug.Log($"ItemController : {Items[0].Description}");
     }
 
     private void OnUseSecondItem(InputAction.CallbackContext ctx)
     {
-        Debug.Log($"ItemController : {_items[1].Description}");
+        if (Items.Count != 2)
+        {
+            Debug.Log($"ItemController : 사용할 2번 아이템이 없습니다!");
+            return;
+        }
+        Debug.Log($"ItemController : {Items[1].Description}");
     }
 }

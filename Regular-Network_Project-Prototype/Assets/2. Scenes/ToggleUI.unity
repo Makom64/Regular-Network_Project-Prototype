@@ -875,6 +875,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1655017393776402553}
     - target: {fileID: 5650447622984540579, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
+      propertyPath: _quitckSlotUI
+      value: 
+      objectReference: {fileID: 1655017393776402553}
+    - target: {fileID: 5650447622984540579, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
       propertyPath: _items.Array.size
       value: 0
       objectReference: {fileID: 0}

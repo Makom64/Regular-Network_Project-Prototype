@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +10,7 @@ public class PickUpItem : MonoBehaviour
     
     private Camera _camera;
     private Vector3 _showDirection;
-    private PlayerItemController _playerItemController;
+    private PlayerItemController _playerItem;
 
     private void Awake()
     {
@@ -32,17 +32,12 @@ public class PickUpItem : MonoBehaviour
 
     private void OnTriggerEnter(Collider col)
     {
-        if (col.gameObject.layer == _playerLayer.value)
+        Debug.Log($"{_itemData.Name} : 충돌체 감지");
+        if (col.gameObject.TryGetComponent(out _playerItem))
         {
-            _playerItemController.GameObject = col.gameObject;
-            _playerItemController._onItemChanged += AddItem;
-            _playerItemController._onItemChanged.Invoke(_playerItemController._items);
+            Debug.Log($"{_itemData.Name} : 플레이어 인식함");
+            col.GetComponent<PlayerItemController>().AddItem(_itemData);
+            Destroy(gameObject);
         }
-    }
-
-    private void AddItem(List<ItemData> items)
-    {
-        _playerItemController._items.Add(_itemData);
-        Destroy(gameObject);
     }
 }
