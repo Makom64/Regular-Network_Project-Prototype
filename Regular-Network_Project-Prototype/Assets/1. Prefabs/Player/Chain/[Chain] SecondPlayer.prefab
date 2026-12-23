@@ -8,17 +8,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4363913261072965021, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
+      propertyPath: m_LinearDamping
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -4363913261072965021, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
+      propertyPath: m_AngularDamping
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 61482516431609006, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
       propertyPath: m_Name
       value: '[Chain] SecondPlayer'
       objectReference: {fileID: 0}
     - target: {fileID: 1596735740112503773, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 1.414
       objectReference: {fileID: 0}
     - target: {fileID: 1596735740112503773, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1596735740112503773, guid: f48f25a5df19a154aa83ed2b982f4b82, type: 3}
       propertyPath: m_LocalPosition.z
